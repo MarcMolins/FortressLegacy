@@ -1,0 +1,159 @@
+:root {
+	--bg: #1b1915;
+	--panel: #2a251f;
+	--panel-2: #362f27;
+	--panel-3: #443a2f;
+	--edge: #5b4b39;
+	--edge-light: #8b7457;
+	--ink: #f1e6c8;
+	--ink-dim: #c4b48f;
+	--ink-faint: #a89a7e;
+	--gold: #d6ac52;
+	--gold-light: #f4c25a;
+	--red: #b5483a;
+	--red-dark: #7e2a2c;
+	--green: #79a04c;
+	--blue: #7fb3c6;
+	--title: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+	--ui: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	height: 100%;
+	background: var(--bg);
+	color: var(--ink);
+	font-family: var(--ui);
+	-webkit-font-smoothing: antialiased;
+	-webkit-tap-highlight-color: transparent;
+	overscroll-behavior: none;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+}
+
+/* Sin retardo de doble toque ni zoom accidental al pulsar controles. */
+button,
+a,
+input {
+	touch-action: manipulation;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--title);
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	margin: 0;
+}
+
+/* Botón principal de estilo "bloque": bordes duros, sombra inferior, sin gradientes llamativos. */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45em;
+	padding: 0.55em 1em;
+	background: var(--panel-3);
+	border: 2px solid var(--edge-light);
+	border-radius: 4px;
+	box-shadow:
+		inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+		0 2px 0 rgba(0, 0, 0, 0.4);
+	font-weight: 700;
+	cursor: pointer;
+	user-select: none;
+	text-decoration: none;
+	color: var(--ink);
+	transition:
+		transform 0.06s,
+		filter 0.1s;
+}
+.btn:hover:not(:disabled) {
+	filter: brightness(1.12);
+}
+.btn:active:not(:disabled) {
+	transform: translateY(2px);
+	box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+.btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+/* Foco visible en todo elemento interactivo (navegación con teclado). */
+.btn:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+	outline: 2px solid var(--gold-light);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+.btn.primary {
+	background: #8a3a2c;
+	border-color: #c8684f;
+	color: #fff4dc;
+}
+.btn.gold {
+	background: #7a5e26;
+	border-color: var(--gold);
+	color: #fff4dc;
+}
+.btn.ghost {
+	background: transparent;
+	border-color: var(--edge);
+	box-shadow: none;
+}
+.btn.small {
+	padding: 0.35em 0.65em;
+	font-size: 0.85rem;
+}
+.btn.icon {
+	padding: 0.45em;
+	min-width: 2.3rem;
+	min-height: 2.3rem;
+}
+
+.panel {
+	background: var(--panel);
+	border: 2px solid var(--edge);
+	border-radius: 6px;
+	box-shadow:
+		0 0 0 2px rgba(0, 0, 0, 0.35),
+		0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.pixelated {
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+}
+
+.num {
+	font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}
